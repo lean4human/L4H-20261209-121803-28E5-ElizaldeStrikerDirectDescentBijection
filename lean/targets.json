@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-121803-28E5-ElizaldeStrikerDirectDescentBijection",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P$ be a finite poset with $n$ elements and let $\\omega,\\omega'$ be two natural labelings of $P$. For a linear extension $\\tau$, let $\\operatorname{des}_{\\omega}(\\tau)$ be the number of indices $1\\le i<n$ with $\\omega(\\tau^{-1}(i))>\\omega(\\tau^{-1}(i+1))$.\n\nConstruct a direct bijection $\\Phi_{\\omega,\\omega'}$ from the linear extensions of $P$ to themselves such that every linear extension $\\tau$ satisfies\n$$\\operatorname{des}_{\\omega'}(\\Phi_{\\omega,\\omega'}(\\tau))=\\operatorname{des}_{\\omega}(\\tau).$$",
+          "title": "Direct descent bijection between natural labelings (Elizalde–Striker, Problem 5.2)",
+          "value": "A direct bijection gives an explicit correspondence between the linear extensions counted at each descent number under the two labelings."
+        },
+        "zh": {
+          "statement": "设 $P$ 是有 $n$ 个元素的有限偏序集，$\\omega,\\omega'$ 是 $P$ 的两个自然标号。对于线性扩张 $\\tau$，定义 $\\operatorname{des}_{\\omega}(\\tau)$ 为满足 $\\omega(\\tau^{-1}(i))>\\omega(\\tau^{-1}(i+1))$ 的指标 $1\\le i<n$ 的个数。\n\n构造 $P$ 的线性扩张集合到自身的直接双射 $\\Phi_{\\omega,\\omega'}$，使每个线性扩张 $\\tau$ 都满足\n$$\\operatorname{des}_{\\omega'}(\\Phi_{\\omega,\\omega'}(\\tau))=\\operatorname{des}_{\\omega}(\\tau).$$",
+          "title": "自然标号之间保持下降数的直接双射（Elizalde–Striker，问题 5.2）",
+          "value": "直接双射给出两种自然标号下下降数相同的线性扩张之间的显式对应。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sergi Elizalde",
+          "Jessica Striker"
+        ],
+        "locator": "Section 5.2, Problem 5.2, printed and PDF p. 25. Definitions of natural labeling, linear extension, and descent positions on p. 24.",
+        "path": "README.md",
+        "prior_credit": "Elizalde and Striker credit Stanley’s P-partition argument for equidistribution of the descent count, Gessel’s quasisymmetric functions for the descent set, and Elizalde’s Proposition 7.2 for a recursively defined bijection. TrureTuring’s direct_transport verifies that its adjacent-crossing bijection preserves each descent position for any two natural labelings of any finite poset.",
+        "revision": "234b22b4f929f357b8e9856e3d9cc1d51bb4acf5",
+        "sha256": "6255622b23709e959f23489829de65caedaf73160ddb4bfecdb6a3fac6a04bc7"
+      },
+      "state": "preparing",
+      "target_digest": "17a3a1de615fa9097d4587ccdf16d6fd8f969d779f2a58e8d1977c17e6002acd"
+    }
+  }
 }
