@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The rank chain may have zero or one element. The same universal quantifiers and labeling type apply.",
+      "clause": "poset-and-two-labelings",
+      "conclusion": "The fixed pair determines which statistic is used on the input and which statistic is used on its image.",
+      "definitions": "An extension packages a bijection to the finite rank chain together with a monotonicity proof, so each labeling fixes the size of the poset.",
+      "dependencies": "The size parameter and the two term arguments use the local extension definition and Mathlib's partial order and rank chain.",
+      "hypotheses": "The two natural labelings are given on one partial order and one rank chain. Equal labelings are allowed.",
+      "nonvacuity": "The given labelings are themselves linear extensions. An antichain with two elements has distinct natural labelings.",
+      "quantifiers": "The statement quantifies over the poset and its size and then over both labelings, in agreement with the arbitrary data in the question.",
+      "scope_and_credit": "Page twenty-four introduces arbitrary finite posets and natural labelings. Elizalde and Striker prescribe the pair in Problem Five point Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty or singleton poset the rank bijection is unique and the monotonicity property holds.",
+      "clause": "extension-and-chain",
+      "conclusion": "The resulting extension type is the common domain and codomain for the claimed bijection.",
+      "definitions": "A bijective monotone rank map is exactly an order-preserving bijection to a chain. Adding one to the zero-based ranks recovers the paper's chain.",
+      "dependencies": "The frozen definition uses the finite-rank type, equivalences and Mathlib's monotonicity predicate.",
+      "hypotheses": "The order on the domain is a partial order. Injectivity and monotonicity force strict increase on strictly comparable pairs.",
+      "nonvacuity": "Both specified labelings inhabit the extension type, and the identity rank map on a finite chain supplies further instances.",
+      "quantifiers": "Each of the two labelings and each input or output extension has the same poset and rank count.",
+      "scope_and_credit": "The first paragraph of Section Five point Two explicitly identifies a natural labeling with a fixed linear extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are zero admissible adjacent positions at sizes zero and one, so the filter is an empty finite set.",
+      "clause": "descent-position",
+      "conclusion": "The filter selects precisely the strict descent positions. Its cardinality is the descent count used by the target.",
+      "definitions": "The inverse extension retrieves the ranked element, and the labeling reads its value. Lean tests that the next value is less than the current value.",
+      "dependencies": "The filter uses the inverse rank equivalence and the order on finite ranks. Finite-set cardinality turns the filter into the statistic.",
+      "hypotheses": "Adjacent positions are valid in the rank chain because the filter domain has size one less than the number of ranks.",
+      "nonvacuity": "On a two-element antichain an extension with reversed reading has a descent at the only adjacent pair.",
+      "quantifiers": "For each extension and each admissible position the filter tests the adjacent entries of its reading under the prescribed labeling.",
+      "scope_and_credit": "Elizalde and Striker give the adjacent comparison on page twenty-four and define its count on page twenty-five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The type of extensions remains well defined in the empty and singleton cases. The supplied construction is the identity there.",
+      "clause": "bijection",
+      "conclusion": "The witness acts on every linear extension. The descent-count equation specifies what that single equivalence preserves.",
+      "definitions": "A Lean equivalence supplies mutually inverse maps between the same type of linear extensions of the fixed poset.",
+      "dependencies": "The proof uses the fixed upstream direct bijection. Its adjacent crossings are determined by the two labelings independently of the input extension.",
+      "hypotheses": "The construction takes the two natural labelings as data and places no further restriction on the poset.",
+      "nonvacuity": "The given labelings supply extensions. The two-element antichain yields a case where different labels require transport between different readings.",
+      "quantifiers": "One equivalence is selected after both labels and before quantifying over the input extension, so it works uniformly for every input.",
+      "scope_and_credit": "Elizalde and Striker ask for a direct construction in Problem Five point Two. Trureturing contributors supply the adjacent-crossing witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero and one both sides are zero. The same equation applies to larger posets and to equal labelings.",
+      "clause": "descent-count-direction",
+      "conclusion": "The descent count measured under the second labeling after applying the equivalence equals the original count under the first labeling.",
+      "definitions": "Both sides take the cardinality of the descent-position filter with the indicated labeling and extension.",
+      "dependencies": "The fixed theorem equates the descent sets in the same direction. Congruence of finite-set cardinality yields the exact frozen equation.",
+      "hypotheses": "The primed labeling measures the image, and the initial labeling measures the input. Both labelings and extensions have the same rank chain.",
+      "nonvacuity": "Swapping the natural labelings on a two-element antichain can change a fixed extension's descent count, so the equation has substantive content.",
+      "quantifiers": "The count equation holds for every extension under the same equivalence selected for the labeling pair.",
+      "scope_and_credit": "Problem Five point Two asks for descent counts. The fixed upstream witness preserves every descent position and thus answers the original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both zero and one rank give an empty filter domain. The fixed direct bijection acts as the identity in each case.",
+      "clause": "small-posets",
+      "conclusion": "The descent set is empty under either labeling for any extension and its image. The paper's count law follows at these sizes.",
+      "definitions": "Natural-number subtraction truncates at zero, so the type of adjacent positions is empty at both of these sizes.",
+      "dependencies": "The empty-filter consequence follows from the finite index type, with the upstream theorem also recording identity at these sizes.",
+      "hypotheses": "A labeling to the rank chain forces the poset to have the stated size, including an empty domain when the rank chain is empty.",
+      "nonvacuity": "The empty poset has its unique empty extension, and a singleton poset has its unique one-element extension.",
+      "quantifiers": "The natural number of ranks is universally quantified, including zero and one wherever the specified labelings exist.",
+      "scope_and_credit": "These cases follow from the paper's adjacent-position definition. The full source question also applies to all larger finite sizes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7f80d6e715099f1948ee505715f0d8c71f211b85c4ab829073f285e175e869e7",
+  "repository": "lean4human/L4H-20261209-121803-28E5-ElizaldeStrikerDirectDescentBijection",
+  "reviewer_operation": "site-review-o5VCqTcjBEhmJvv_FTfj0xKp_qLh65NuemDaZvgmm6Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pages twenty-four and twenty-five identify the arbitrary finite poset, define its natural labelings and extensions, and specify the adjacent comparison and descent count. Problem Five point Two asks for one direct bijection transporting that count between the prescribed labels. The frozen statement covers the data, common extension domain, quantifier order, comparison, and conclusion in the original direction. The supplied fixed adjacent-crossing witness addresses directness and gives a stronger descent-position identity.",
+  "source_digest": "6255622b23709e959f23489829de65caedaf73160ddb4bfecdb6a3fac6a04bc7",
+  "target_id": "proposition"
+}
