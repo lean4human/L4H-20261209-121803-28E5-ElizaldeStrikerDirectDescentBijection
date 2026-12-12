@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P$ be a finite poset with $n$ elements and let $\\omega,\\omega'$ be two natural labelings of $P$.",
+      "id": "poset-and-two-labelings",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (P : Type u) [PartialOrder P] (n : ℕ)\n    (ω ω' : ElizaldeStrikerDescent.Extension P n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both natural labelings and linear extensions are order-preserving bijections from $P$ to the chain $\\{1,\\ldots,n\\}$.",
+      "id": "extension-and-chain",
+      "lean_fragment": "/-- The order-preserving bijections from a poset to its chain of ranks. -/\nabbrev ElizaldeStrikerDescent.Extension (P : Type u) [PartialOrder P] (n : ℕ) :=\n  { rank : P ≃ Fin n // Monotone rank }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a linear extension $\\tau$, let $\\operatorname{des}_{\\omega}(\\tau)$ be the number of indices $1\\le i<n$ with $\\omega(\\tau^{-1}(i))>\\omega(\\tau^{-1}(i+1))$.",
+      "id": "descent-position",
+      "lean_fragment": "/-- A descent at Lean position `i` is a descent at position `i + 1` in the paper. -/\ndef ElizaldeStrikerDescent.descentPositions {P : Type u} [PartialOrder P] {n : ℕ}\n    (labeling ext : ElizaldeStrikerDescent.Extension P n) : Finset (Fin (n - 1)) :=\n  Finset.univ.filter fun i =>\n    labeling.val (ext.val.symm ⟨i.val + 1, by omega⟩) <\n      labeling.val (ext.val.symm ⟨i.val, by omega⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Construct a direct bijection $\\Phi_{\\omega,\\omega'}$ from the linear extensions of $P$ to themselves such that every linear extension $\\tau$ satisfies",
+      "id": "bijection",
+      "lean_fragment": "  ∀ (P : Type u) [PartialOrder P] (n : ℕ)\n    (ω ω' : ElizaldeStrikerDescent.Extension P n),\n    ∃ Φ : ElizaldeStrikerDescent.Extension P n ≃ ElizaldeStrikerDescent.Extension P n,\n      ∀ τ : ElizaldeStrikerDescent.Extension P n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{des}_{\\omega'}(\\Phi_{\\omega,\\omega'}(\\tau))=\\operatorname{des}_{\\omega}(\\tau).$$",
+      "id": "descent-count-direction",
+      "lean_fragment": "      ∀ τ : ElizaldeStrikerDescent.Extension P n,\n        (ElizaldeStrikerDescent.descentPositions ω' (Φ τ)).card =\n          (ElizaldeStrikerDescent.descentPositions ω τ).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When $n\\le 1$ the set of descent positions is empty.",
+      "id": "small-posets",
+      "lean_fragment": "def ElizaldeStrikerDescent.descentPositions {P : Type u} [PartialOrder P] {n : ℕ}\n    (labeling ext : ElizaldeStrikerDescent.Extension P n) : Finset (Fin (n - 1)) :=\n  Finset.univ.filter fun i =>\n    labeling.val (ext.val.symm ⟨i.val + 1, by omega⟩) <\n      labeling.val (ext.val.symm ⟨i.val, by omega⟩)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-234b22b4f929f357b8e9856e3d9cc1d51bb4acf5",
+  "reading": {
+    "en": {
+      "contribution": "The target represents the two labelings as order-preserving bijections to a finite chain and asks for a single equivalence on the linear extensions that preserves the number of descents after relabeling. The existing adjacent-crossing construction provides an explicit witness and preserves every descent position.",
+      "credit": "Sergi Elizalde and Jessica Striker proposed the question. They cite Richard Stanley for the descent-count distribution, Ira Gessel for the descent-set distribution, and Sergi Elizalde for a recursively defined descent-set bijection. Trureturing contributors formalized a direct construction by adjacent label crossings.",
+      "motivation": "The distribution of descents on linear extensions is independent of the natural labeling. Elizalde and Striker asked for a direct bijection that explains this independence for any finite poset.",
+      "statement": "Let $P$ be a finite poset with $n$ elements and let $\\omega,\\omega'$ be two natural labelings of $P$. For a linear extension $\\tau$, let $\\operatorname{des}_{\\omega}(\\tau)$ be the number of indices $1\\le i<n$ with $\\omega(\\tau^{-1}(i))>\\omega(\\tau^{-1}(i+1))$.\n\nConstruct a direct bijection $\\Phi_{\\omega,\\omega'}$ from the linear extensions of $P$ to themselves such that every linear extension $\\tau$ satisfies\n$$\\operatorname{des}_{\\omega'}(\\Phi_{\\omega,\\omega'}(\\tau))=\\operatorname{des}_{\\omega}(\\tau).$$",
+      "title": "Direct descent bijection between natural labelings (Elizalde–Striker, Problem 5.2)"
+    },
+    "zh": {
+      "contribution": "冻结目标用到有限链的保序双射表示两个自然标号，并要求在线性扩张之间给出一个保持下降数的双射。已有的相邻标号交换构造给出了这个双射，并保持每个下降位置。",
+      "credit": "问题由塞尔希·埃利萨尔德与杰西卡·斯特赖克提出。原论文将下降数等分布归功于理查德·斯坦利，将下降位置集合等分布归功于艾拉·格塞尔，并援引埃利萨尔德递归构造的保下降位置集合双射。Trureturing 贡献者形式化了通过相邻标号交换得到的直接构造。",
+      "motivation": "同一有限偏序集的线性扩张在不同自然标号下有相同的下降数分布。埃利萨尔德与斯特赖克提出用一个直接双射解释这一现象。",
+      "statement": "设 $P$ 是有 $n$ 个元素的有限偏序集，$\\omega,\\omega'$ 是 $P$ 的两个自然标号。对于线性扩张 $\\tau$，定义 $\\operatorname{des}_{\\omega}(\\tau)$ 为满足 $\\omega(\\tau^{-1}(i))>\\omega(\\tau^{-1}(i+1))$ 的指标 $1\\le i<n$ 的个数。\n\n构造 $P$ 的线性扩张集合到自身的直接双射 $\\Phi_{\\omega,\\omega'}$，使每个线性扩张 $\\tau$ 都满足\n$$\\operatorname{des}_{\\omega'}(\\Phi_{\\omega,\\omega'}(\\tau))=\\operatorname{des}_{\\omega}(\\tau).$$",
+      "title": "自然标号之间保持下降数的直接双射（Elizalde–Striker，问题 5.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-121803-28E5-ElizaldeStrikerDirectDescentBijection",
+  "review_scope": {
+    "boundary_cases": "A chain of zero or one rank has no adjacent ranks. The descent sets are empty, and the existing construction gives the identity. The quantifiers allow coincident labelings.",
+    "correspondence": {
+      "conclusion": "There is one equivalence on linear extensions for the prescribed labelings. Every input has the same descent count under the first labeling as its image has under the second labeling.",
+      "correspondence": "Adding one to the Lean index recovers the paper's index. The filter tests whether the next label is strictly smaller than the current label, selecting exactly the paper's descents. The cardinality of that set is the statistic in Problem Five point Two.",
+      "definitions": "A natural labeling is a chosen linear extension. Both use an order-preserving bijection to the chain of ranks. Reading the inverse of the input extension and then applying the labeling gives the label at each position.",
+      "hypotheses": "The poset is arbitrary and finite. Both labelings are prescribed for that poset and have the same target chain. The equivalences to the finite chain supply finiteness and the number of elements.",
+      "reviewer": "site-review-o5VCqTcjBEhmJvv_FTfj0xKp_qLh65NuemDaZvgmm6Y",
+      "scope": "The proposition encodes existence of a bijection and its count law. The paper's request for a direct construction is met by the supplied adjacent-crossing witness. The fixed upstream theorem proves preservation at each position and gives the identity at sizes zero and one.",
+      "source_statement": "The opening of Section Five point Two defines natural labelings, linear extensions and descents on page twenty-four. Problem Five point Two on page twenty-five asks for a direct bijection taking the first descent-count statistic to the second for any prescribed pair."
+    },
+    "dependencies": "The frozen statement uses Mathlib's finite ranks, equivalences, monotone maps and finite sets. The proof file converts the frozen extension type to the fixed Trureturing type and applies descent-position preservation before taking cardinalities.",
+    "domains": "The source and target of the equivalence are both the type of order-preserving bijections from the same poset to its rank chain. The ordered pair of labelings fixes the direction of transport.",
+    "nonvacuity": "A prescribed natural labeling is itself a linear extension. A two-element antichain admits two distinct labelings and both descent counts occur, so the statement covers transport between genuinely different statistics.",
+    "preparer": "site-publication-234b22b4f929f357b8e9856e3d9cc1d51bb4acf5",
+    "reviewer": "site-review-o5VCqTcjBEhmJvv_FTfj0xKp_qLh65NuemDaZvgmm6Y",
+    "source_sha256": "6255622b23709e959f23489829de65caedaf73160ddb4bfecdb6a3fac6a04bc7",
+    "target_digest": "17a3a1de615fa9097d4587ccdf16d6fd8f969d779f2a58e8d1977c17e6002acd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sergi Elizalde",
+      "Jessica Striker"
+    ],
+    "locator": "Section 5.2, Problem 5.2, printed and PDF p. 25. Definitions of natural labeling, linear extension, and descent positions on p. 24.",
+    "path": "README.md",
+    "prior_credit": "Elizalde and Striker credit Stanley’s P-partition argument for equidistribution of the descent count, Gessel’s quasisymmetric functions for the descent set, and Elizalde’s Proposition 7.2 for a recursively defined bijection. TrureTuring’s direct_transport verifies that its adjacent-crossing bijection preserves each descent position for any two natural labelings of any finite poset.",
+    "revision": "234b22b4f929f357b8e9856e3d9cc1d51bb4acf5",
+    "sha256": "6255622b23709e959f23489829de65caedaf73160ddb4bfecdb6a3fac6a04bc7"
+  },
+  "source_digest": "6255622b23709e959f23489829de65caedaf73160ddb4bfecdb6a3fac6a04bc7",
+  "sources": {
+    "README.md": {
+      "sha256": "6255622b23709e959f23489829de65caedaf73160ddb4bfecdb6a3fac6a04bc7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Card\nimport Mathlib.Data.Fintype.Fin\nimport Mathlib.Logic.Equiv.Basic\nimport Mathlib.Order.Fin.Basic\n\nuniverse u\n\n/-- The order-preserving bijections from a poset to its chain of ranks. -/\nabbrev ElizaldeStrikerDescent.Extension (P : Type u) [PartialOrder P] (n : ℕ) :=\n  { rank : P ≃ Fin n // Monotone rank }\n\n/-- A descent at Lean position `i` is a descent at position `i + 1` in the paper. -/\ndef ElizaldeStrikerDescent.descentPositions {P : Type u} [PartialOrder P] {n : ℕ}\n    (labeling ext : ElizaldeStrikerDescent.Extension P n) : Finset (Fin (n - 1)) :=\n  Finset.univ.filter fun i =>\n    labeling.val (ext.val.symm ⟨i.val + 1, by omega⟩) <\n      labeling.val (ext.val.symm ⟨i.val, by omega⟩)\n\n/-- Elizalde–Striker, Problem 5.2. Supply a descent-count-preserving equivalence. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (P : Type u) [PartialOrder P] (n : ℕ)\n    (ω ω' : ElizaldeStrikerDescent.Extension P n),\n    ∃ Φ : ElizaldeStrikerDescent.Extension P n ≃ ElizaldeStrikerDescent.Extension P n,\n      ∀ τ : ElizaldeStrikerDescent.Extension P n,\n        (ElizaldeStrikerDescent.descentPositions ω' (Φ τ)).card =\n          (ElizaldeStrikerDescent.descentPositions ω τ).card\n",
+    "state": "preparing",
+    "target_digest": "17a3a1de615fa9097d4587ccdf16d6fd8f969d779f2a58e8d1977c17e6002acd"
+  },
+  "target_id": "proposition"
+}
