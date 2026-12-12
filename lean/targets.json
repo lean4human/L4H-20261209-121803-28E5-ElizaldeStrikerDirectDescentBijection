@@ -24,6 +24,30 @@
           "value": "直接双射给出两种自然标号下下降数相同的线性扩张之间的显式对应。"
         }
       },
+      "review": {
+        "boundary_cases": "A chain of zero or one rank has no adjacent ranks. The descent sets are empty, and the existing construction gives the identity. The quantifiers allow coincident labelings.",
+        "correspondence": {
+          "conclusion": "There is one equivalence on linear extensions for the prescribed labelings. Every input has the same descent count under the first labeling as its image has under the second labeling.",
+          "correspondence": "Adding one to the Lean index recovers the paper's index. The filter tests whether the next label is strictly smaller than the current label, selecting exactly the paper's descents. The cardinality of that set is the statistic in Problem Five point Two.",
+          "definitions": "A natural labeling is a chosen linear extension. Both use an order-preserving bijection to the chain of ranks. Reading the inverse of the input extension and then applying the labeling gives the label at each position.",
+          "hypotheses": "The poset is arbitrary and finite. Both labelings are prescribed for that poset and have the same target chain. The equivalences to the finite chain supply finiteness and the number of elements.",
+          "reviewer": "site-review-o5VCqTcjBEhmJvv_FTfj0xKp_qLh65NuemDaZvgmm6Y",
+          "scope": "The proposition encodes existence of a bijection and its count law. The paper's request for a direct construction is met by the supplied adjacent-crossing witness. The fixed upstream theorem proves preservation at each position and gives the identity at sizes zero and one.",
+          "source_statement": "The opening of Section Five point Two defines natural labelings, linear extensions and descents on page twenty-four. Problem Five point Two on page twenty-five asks for a direct bijection taking the first descent-count statistic to the second for any prescribed pair."
+        },
+        "dependencies": "The frozen statement uses Mathlib's finite ranks, equivalences, monotone maps and finite sets. The proof file converts the frozen extension type to the fixed Trureturing type and applies descent-position preservation before taking cardinalities.",
+        "domains": "The source and target of the equivalence are both the type of order-preserving bijections from the same poset to its rank chain. The ordered pair of labelings fixes the direction of transport.",
+        "evidence": {
+          "audit_sha256": "16e5469c61315aa6fe37ee50cdd1c082e0eb650747e5075d01647b657b7603a7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7f80d6e715099f1948ee505715f0d8c71f211b85c4ab829073f285e175e869e7"
+        },
+        "nonvacuity": "A prescribed natural labeling is itself a linear extension. A two-element antichain admits two distinct labelings and both descent counts occur, so the statement covers transport between genuinely different statistics.",
+        "preparer": "site-publication-234b22b4f929f357b8e9856e3d9cc1d51bb4acf5",
+        "reviewer": "site-review-o5VCqTcjBEhmJvv_FTfj0xKp_qLh65NuemDaZvgmm6Y",
+        "source_sha256": "6255622b23709e959f23489829de65caedaf73160ddb4bfecdb6a3fac6a04bc7",
+        "target_digest": "17a3a1de615fa9097d4587ccdf16d6fd8f969d779f2a58e8d1977c17e6002acd"
+      },
       "source": {
         "authors": [
           "Sergi Elizalde",
@@ -35,7 +59,7 @@
         "revision": "234b22b4f929f357b8e9856e3d9cc1d51bb4acf5",
         "sha256": "6255622b23709e959f23489829de65caedaf73160ddb4bfecdb6a3fac6a04bc7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "17a3a1de615fa9097d4587ccdf16d6fd8f969d779f2a58e8d1977c17e6002acd"
     }
   }
